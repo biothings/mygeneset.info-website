@@ -11,22 +11,11 @@ export const getMetadata = async (): Promise<Metadata> => {
   const type = "getMetadata";
   const response = await request<_Metadata>(url, type);
 
-  // other metadata
-  const curatedSources = Object.keys(response.src);
-
-  // get usage metadata
-  let usage: _Usage = {};
-  try {
-    usage = await request<_Usage>(usageUrl, "getUsage");
-  } catch (error) {
-    console.error(error);
-  }
-
   return {
     stats: response.stats,
-    curatedSources,
-    requests: usage["mygeneset.info"]?.no_of_requests || 0,
-    ips: usage["mygeneset.info"]?.no_of_unique_ips || 0,
+    curatedSources: Object.keys(response.src),
+    requests: 0,
+    ips: 0,
     curatedMeta: mapValues(response.src, (value, key) => ({
       name: value.description || "",
       url: value.url || "",
@@ -37,9 +26,19 @@ export const getMetadata = async (): Promise<Metadata> => {
         ? new Date(value.download_date)
         : undefined,
       uploaded: value.upload_date ? new Date(value.upload_date) : undefined,
-      license: value.license || "",
+      license: value.license || (value.license_url ? "Customized License" : ""),
       licenseUrl: value.license_url || "",
     })),
+  };
+};
+
+export const getUsage = async (): Promise<
+  Pick<Metadata, "requests" | "ips">
+> => {
+  const usage = await request<_Usage>(usageUrl, "getUsage");
+  return {
+    requests: usage["mygeneset.info"]?.no_of_requests || 0,
+    ips: usage["mygeneset.info"]?.no_of_unique_ips || 0,
   };
 };
 
