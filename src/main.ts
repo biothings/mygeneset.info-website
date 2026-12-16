@@ -17,8 +17,11 @@ for (const [name, component] of Object.entries(components))
 
 // run app
 (async () => {
-  // use mock api calls when developing locally, like we do during tests
-  if (process.env.NODE_ENV === "development")
+  // Use fixtures for local development unless the dev server uses the live API.
+  if (
+    process.env.NODE_ENV === "development" &&
+    process.env.VUE_APP_MOCK_API !== "false"
+  )
     await setupWorker(...handlers).start({ onUnhandledRequest: "bypass" });
 
   // render app
