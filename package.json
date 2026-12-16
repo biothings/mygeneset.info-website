@@ -2,6 +2,11 @@
   "name": "mygeneset.info-website",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x",
+    "yarn": "1.22.22"
+  },
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
@@ -49,7 +54,7 @@
     "@vue/eslint-config-typescript": "^11.0.2",
     "@vue/test-utils": "^2.2.2",
     "chai": "^4.3.7",
-    "cypress": "^11.0.1",
+    "cypress": "^16.6.0",
     "eslint": "^8.27.0",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-prettier": "^4.2.1",
