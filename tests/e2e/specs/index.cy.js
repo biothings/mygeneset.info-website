@@ -33,6 +33,16 @@ beforeEach(() => {
     statusCode: 204,
   });
   cy.intercept("GET", "https://fonts.googleapis.com/**", { body: "" });
+  cy.intercept("GET", "https://use.fontawesome.com/**", {
+    body: "",
+    headers: { "content-type": "text/css", "cache-control": "no-store" },
+  }).as("fontAwesome");
+  cy.intercept("GET", "https://platform.twitter.com/**", {
+    statusCode: 204,
+  }).as("twitterWidget");
+  cy.intercept("GET", "https://buttons.github.io/**", {
+    statusCode: 204,
+  }).as("githubWidget");
   cy.intercept("GET", "https://mygeneset.info/v1/metadata", {
     body: metadata,
   }).as("metadata");
@@ -136,6 +146,7 @@ it("does not display private user examples", () => {
 
 it("loads the about route and all team portrait assets directly", () => {
   visit("/about");
+  cy.wait(["@fontAwesome", "@twitterWidget", "@githubWidget"]);
   cy.title().should("equal", "About | My Geneset");
   cy.get("img.image")
     .should("have.length", 6)
