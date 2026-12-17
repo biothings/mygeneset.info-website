@@ -123,6 +123,59 @@ export const searchGenesets = async (
   return { total: response.total, genesets: response.hits.map(mapGeneset) };
 };
 
+export const getCuratedGenesetExamples = async (
+  sources: string[],
+  signal: AbortSignal
+): Promise<Geneset[]> => {
+  if (!sources.length) return [];
+
+  const body = new URLSearchParams({
+    q: sources.join(","),
+    scopes: "source",
+    include: "curated",
+    fields: "name,source,count",
+    size: "1",
+  });
+  const hits = await request<Array<_Geneset & { query: string }>>(
+    `${mygeneset}/query`,
+    "getCuratedGenesetExamples",
+    { body, method: "POST", signal }
+  );
+  return hits
+    .filter((hit) => hit._id && hit.source === hit.query)
+    .map(mapGeneset);
+};
+
+const preferredUserGenesetId = "mygst:HC2qFx";
+
+export const getUserCuratedExample = async (
+  signal: AbortSignal
+): Promise<Geneset | undefined> => {
+  const params = new URLSearchParams({
+    q: `is_public:true AND _id:"${preferredUserGenesetId}"`,
+    include: "user",
+    fields: "name,count,is_public,created,updated",
+    size: "1",
+  });
+
+  async function findExample() {
+    const { hits } = await request<SearchResponse>(
+      `${mygeneset}/query?${params}`,
+      "getUserCuratedExample",
+      { signal }
+    );
+    const hit = hits.find((item) => item._id && item.is_public === true);
+    return hit ? mapGeneset(hit) : undefined;
+  }
+
+  const preferred = await findExample();
+  if (preferred) return preferred;
+
+  params.set("q", "is_public:true");
+  params.set("sort", "-updated,-created");
+  return findExample();
+};
+
 // from backend
 interface SearchResponse {
   hits: Array<_Geneset>;
