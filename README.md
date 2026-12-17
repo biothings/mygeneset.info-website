@@ -6,7 +6,7 @@ Both GitHub Actions workflows use the same Node.js version file.
 ```
 nvm install
 nvm use
-corepack enable
+npm install --global yarn@1.22.22
 yarn install --frozen-lockfile
 ```
 
