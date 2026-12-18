@@ -8,8 +8,11 @@
 
     <ol class="citations">
       <li v-for="citation in citations" :key="citation.doi" class="citation">
-        {{ citation.authors }}. {{ citation.title }}.
-        {{ citation.publication }}. doi:
+        {{ citation.authors }}.
+        <AppLink :to="`https://pubmed.ncbi.nlm.nih.gov/${citation.pmid}/`">{{
+          citation.title
+        }}</AppLink
+        >. {{ citation.publication }}. doi:
         <AppLink :to="`https://doi.org/${citation.doi}`">{{
           citation.doi
         }}</AppLink
@@ -53,6 +56,7 @@ const citations = [
       "MyGeneset.info: an interactive and programmatic platform for community-curated and user-created collections of genes",
     publication: "Nucleic Acids Res. 2023 Jul 5;51(W1):W350-W356",
     doi: "10.1093/nar/gkad289",
+    pmid: "37070209",
   },
   {
     authors:
@@ -61,6 +65,7 @@ const citations = [
       "High-performance web services for querying gene and variant annotation",
     publication: "Genome Biol. 2016 May 6;17(1):91",
     doi: "10.1186/s13059-016-0953-9",
+    pmid: "27154141",
   },
 ];
 
