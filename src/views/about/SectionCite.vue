@@ -12,7 +12,11 @@
         <AppLink :to="`https://pubmed.ncbi.nlm.nih.gov/${citation.pmid}/`">{{
           citation.title
         }}</AppLink
-        >. {{ citation.publication }}. doi: {{ citation.doi }}.
+        >. {{ citation.publication }}. doi:
+        <AppLink :to="`https://doi.org/${citation.doi}`">{{
+          citation.doi
+        }}</AppLink
+        >.
       </li>
     </ol>
 
